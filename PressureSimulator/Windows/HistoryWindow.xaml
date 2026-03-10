@@ -1,0 +1,59 @@
+﻿<Window x:Class="PressureSimulator.Windows.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="История испытаний" Height="500" Width="800"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель - список -->
+        <DockPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Text="Сортировка:" Margin="0,0,0,5"/>
+            <ComboBox DockPanel.Dock="Top" x:Name="SortBox" SelectionChanged="SortBox_SelectionChanged" Margin="0,0,0,10">
+                <ComboBoxItem IsSelected="True">По дате (новые)</ComboBoxItem>
+                <ComboBoxItem>По дате (старые)</ComboBoxItem>
+                <ComboBoxItem>По названию</ComboBoxItem>
+            </ComboBox>
+
+            <TextBlock DockPanel.Dock="Top" Text="Испытания:" Margin="0,0,0,5"/>
+            <ListBox x:Name="TestsList" SelectionChanged="TestsList_SelectionChanged"/>
+        </DockPanel>
+
+        <!-- Правая панель - график -->
+        <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Информация -->
+            <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock x:Name="TestNameText" FontWeight="Bold" FontSize="16" Margin="0,0,0,5"/>
+                    <WrapPanel>
+                        <TextBlock Text="Начало: "/>
+                        <TextBlock x:Name="StartTimeText" Margin="0,0,15,0"/>
+                        <TextBlock Text="Конец: "/>
+                        <TextBlock x:Name="EndTimeText"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- График -->
+            <oxy:PlotView Grid.Row="1" x:Name="HistoryPlot" Background="White"/>
+
+            <!-- Кнопка закрытия -->
+            <Button Grid.Row="2" Content="Закрыть" Width="100" Height="30" HorizontalAlignment="Right" Margin="0,10,0,0" Click="CloseButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>
